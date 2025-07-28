@@ -1,140 +1,181 @@
-[![Next.js](https://assets.zeit.co/image/upload/v1538361091/repositories/next-js/next-js.png)](https://nextjs.org)
+# Next.js Blog App with TypeScript, Prisma, and PostgreSQL
 
-<h1 align="center">Next.js ❤️ MongoDB</h1>
+A modern blog application built with Next.js 14+, TypeScript, Prisma ORM, and PostgreSQL database.
 
-<div align="center">
-  
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fhoangvvo%2Fnextjs-mongodb-app&env=MONGODB_URI,CLOUDINARY_URL,NODEMAILER_CONFIG,WEB_URI&envDescription=Environment%20Variables&envLink=https%3A%2F%2Fgithub.com%2Fhoangvvo%2Fnextjs-mongodb-app%23environmental-variables&demo-title=nextjs-mongodb-app%20demo&demo-description=A%20demo%20deployed%20on%20Vercel&demo-url=https%3A%2F%2Fnextjs-mongodb.vercel.app%2F)
+## Features
 
-An [**Next.js**](https://github.com/zeit/next.js/) and [**MongoDB**](https://www.mongodb.com/) web application, designed with simplicity for learning and real-world applicability in mind.
+- 🚀 **Next.js 14+** with App Router
+- 🔷 **TypeScript** for type safety
+- 🗄️ **Prisma ORM** for database management
+- 🐘 **PostgreSQL** database
+- 🎨 **Tailwind CSS** for styling
+- 🌙 **Dark/Light mode** support
+- 🔐 **Authentication** with session management
+- ✨ **Modern UI** with responsive design
+- 📝 **Blog functionality** with posts and comments
+- 🔍 **Search and pagination**
 
-:rocket: [Check out the demo](https://nextjs-mongodb.vercel.app/) :rocket:
+## Tech Stack
 
-</div>
+- **Framework**: Next.js 14+ with App Router
+- **Language**: TypeScript
+- **Database**: PostgreSQL
+- **ORM**: Prisma
+- **Styling**: Tailwind CSS
+- **Authentication**: Iron Session
+- **Validation**: Zod
+- **UI Components**: Custom components with Tailwind
+- **Icons**: Lucide React
+- **Notifications**: React Hot Toast
 
-<h2 align="center">Features</h2>
+## Prerequisites
 
-<div align="center">
+- Node.js 18+ 
+- PostgreSQL database
+- npm or yarn package manager
 
-🐇 Fast and light without [bulky](https://bundlephobia.com/result?p=express@4.17.1), [slow](https://github.com/fastify/benchmarks#benchmarks) Express.js.
+## Getting Started
 
-✨ Full [API Routes](https://nextjs.org/blog/next-9#api-routes) implementation and 👻 Serverless ready
+### 1. Clone the repository
 
-🤠 Good ol' Middleware pattern, compatible with Express ecosystem, powered by [next-connect](https://github.com/hoangvvo/next-connect)
+```bash
+git clone <repository-url>
+cd nextjs-prisma-postgresql-app
+```
 
-💋 [KISS](https://en.wikipedia.org/wiki/KISS_principle): No fancy stuff like GraphQL, SASS, Redux, etc.
-✍️ Come with explanatory blog posts
+### 2. Install dependencies
 
-📙 Can be adapted to any databases besides MongoDB (Just update [api-lib/db](api-lib/db))
+```bash
+npm install
+```
 
-</div>
+### 3. Set up environment variables
 
-<h3 align="center">:lock: Authentication and Account</h3>
+Copy the example environment file and configure your variables:
 
-<div align="center">
+```bash
+cp .env.example .env
+```
 
-- [x] Session-based authentication ([Passport.js](https://github.com/jaredhanson/passport))
-- [x] Sign up/Log in/Sign out API
-- [x] Authentication via email/password
-- [ ] Authentication via OAuth (Google, Facebook, etc.)
-- [x] Email verification
-- [x] Password change
-- [x] Password reset via email
+Update the `.env` file with your configuration:
 
-</div>
+```env
+# Database
+DATABASE_URL="postgresql://username:password@localhost:5432/nextjs_app?schema=public"
 
-<h3 align="center">:woman::man: Profile</h3>
+# Session
+SESSION_PASSWORD="your-super-secret-session-password-at-least-32-characters"
 
-<div align="center">
+# NextAuth.js
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="your-secret-key-here"
 
-- [x] Profile picture, username, name, bio, email
-- [x] Update user profile
+# Email (for password reset, etc.)
+EMAIL_SERVER_HOST="smtp.gmail.com"
+EMAIL_SERVER_PORT=587
+EMAIL_SERVER_USER="your-email@gmail.com"
+EMAIL_SERVER_PASSWORD="your-app-password"
 
-</div>
+# Cloudinary (for image uploads)
+CLOUDINARY_CLOUD_NAME="your-cloud-name"
+CLOUDINARY_API_KEY="your-api-key"
+CLOUDINARY_API_SECRET="your-api-secret"
 
-<h3 align="center">:eyes: Social</h3>
+# App
+NEXT_PUBLIC_APP_URL="http://localhost:3000"
+```
 
-<div align="center">
+### 4. Set up the database
 
-- [x] View others' profiles
-- [x] Posts and comments
+```bash
+# Generate Prisma client
+npm run db:generate
 
-</div>
+# Push the schema to your database
+npm run db:push
 
-<div align="center">
-  
-<sup>Have any features that interest you, [make an issue](https://github.com/hoangvvo/nextjs-mongodb-app/issues). Would like to work on a feature, [make a PR](https://github.com/hoangvvo/nextjs-mongodb-app/pulls).<sup>
-  
-</div>
+# (Optional) Run migrations
+npm run db:migrate
 
-<h2 align="center">Guide</h2>
+# Seed the database with sample data
+npm run db:seed
+```
 
-This project accompanies the following posts:
+### 5. Run the development server
 
-- [User authentication (using Passport.js)](https://hoangvvo.com/blog/next-js-and-mongodb-app-1)
-- [User profile and Profile Picture](https://hoangvvo.com/blog/next-js-and-mongodb-app-2)
-- [Email Verification, Password Reset/Changee](https://hoangvvo.com/blog/next-js-and-mongodb-app-3)
-- [Posts and comments](https://hoangvvo.com/blog/next-js-and-mongodb-app-4)
+```bash
+npm run dev
+```
 
-Also check them out on [dev.to](https://dev.to/hoangvvo).
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-Although the project is written to be secure, its simplicity requires careful considerations for usage in sensitive productions. [File an issue](https://github.com/hoangvvo/nextjs-mongodb-app/issues/new/choose) if you spot any security problems.
+## Available Scripts
 
-<h3 align="center">Dependencies</h3>
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+- `npm run db:generate` - Generate Prisma client
+- `npm run db:push` - Push schema to database
+- `npm run db:migrate` - Run database migrations
+- `npm run db:studio` - Open Prisma Studio
+- `npm run db:seed` - Seed database with sample data
 
-This project uses the following dependencies:
+## Project Structure
 
-- `next.js` - v9.3 or above required for **API Routes** and new [**new data fetching method**](https://nextjs.org/docs/basic-features/data-fetching#getserversideprops-server-side-rendering).
-- `react` - v16.8 or above required for **react hooks**.
-- `react-dom` - v16.8 or above.
-- `swr` - required for state management, may be replaced with `react-query`
-- `mongodb` - may be replaced by `mongoose`.
-- `passport`, `passport-local` - required for authentication.
-- `next-connect` - recommended if you want to use Express/Connect middleware and easier method routing.
-- `next-session`, `connect-mongo` - required for session, may be replaced with other session libraries such as `cookie-session`, `next-iron-session`, or `express-session` (`express-session` is observed not to work properly on Next.js 11+).
-- `bcryptjs` - optional, may be replaced with any password-hashing library. `argon2` recommended.
-- `validator` - optional but recommended, to validate email.
-- `ajv` - optional but recommended, to validate request body.
-- `multer` - may be replaced with any middleware that handles `multipart/form-data`
-- `cloudinary` - optional, **only if** you are using [Cloudinary](https://cloudinary.com) for image upload.
-- several other optional dependencies for cosmetic purposes.
-- `nodemailer` - optional, **only if** you use it for email. It is recommended to use 3rd party services like [Mailgun](https://www.mailgun.com/), [AWS SES](https://aws.amazon.com/ses/), etc. instead.
+```
+├── app/                    # Next.js App Router pages
+│   ├── api/               # API routes
+│   ├── login/             # Login page
+│   ├── sign-up/           # Sign up page
+│   ├── feed/              # Blog feed page
+│   ├── globals.css        # Global styles
+│   ├── layout.tsx         # Root layout
+│   └── page.tsx           # Home page
+├── components/            # Reusable components
+├── lib/                   # Utility functions
+│   ├── auth.ts           # Authentication utilities
+│   ├── prisma.ts         # Prisma client
+│   ├── session.ts        # Session configuration
+│   └── validation.ts     # Zod validation schemas
+├── prisma/               # Database schema and migrations
+│   ├── schema.prisma     # Prisma schema
+│   └── seed.ts           # Database seed file
+├── types/                # TypeScript type definitions
+└── public/               # Static assets
+```
 
-<h3 align="center">Environmental variables</h3>
+## Database Schema
 
-Environmental variables in this project include:
+The application includes the following models:
 
-- `MONGODB_URI` The MongoDB Connection String (with credentials and database name)
-- `WEB_URI` The _URL_ of your web app.
-- `CLOUDINARY_URL` (optional, Cloudinary **only**) Cloudinary environment variable for configuration. See [this](https://cloudinary.com/documentation/node_integration#configuration).
-- `NODEMAILER_CONFIG` (optional, if using nodemailer **only**) JSON stringified nodemailer config. eg. `{"service":"Gmail","auth":{"user":"hoangvvo.02@gmail.com","pass":"aHR0cHM6Ly95b3V0dS5iZS9kUXc0dzlXZ1hjUQ=="}}`
+- **User**: User accounts with authentication
+- **Post**: Blog posts with content and metadata
+- **Comment**: Comments on posts
+- **Like**: Post likes/reactions
 
-<h3 align="center">Development</h3>
+## API Routes
 
-Start the development server by running `yarn dev` or `npm run dev`. Getting started by create a `.env.local` file with the above variables. See [Environment Variables](https://nextjs.org/docs/basic-features/environment-variables).
+- `POST /api/auth/login` - User login
+- `POST /api/auth/signup` - User registration
+- `GET /api/posts` - Get all published posts
+- `POST /api/posts` - Create a new post
+- `GET /api/posts/[slug]` - Get a specific post
+- `PUT /api/posts/[id]` - Update a post
+- `DELETE /api/posts/[id]` - Delete a post
 
-<h2 align="center">Deployment</h2>
+## Contributing
 
-This project can be deployed [anywhere Next.js can be deployed](https://nextjs.org/docs/deployment). Make sure to set the environment variables using the options provided by your cloud/hosting providers.
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-After building using `npm run build`, simply start the server using `npm run start`.
+## License
 
-You can also deploy this with serverless providers given the correct setup.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-<h2 align="center">Contributing</h2>
+## Support
 
-<div align="center">
-  
-Please see my [contributing.md](CONTRIBUTING.md).
-
-</div>
-
-<h2 align="center">
-  License
-</h2>
-
-<div align="center">
-  
-  [MIT](LICENSE)
-  
-</div>
+If you have any questions or need help, please open an issue on GitHub.
