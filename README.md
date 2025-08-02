@@ -1,140 +1,207 @@
-[![Next.js](https://assets.zeit.co/image/upload/v1538361091/repositories/next-js/next-js.png)](https://nextjs.org)
+# ShopMax - Amazon-like E-commerce Platform
 
-<h1 align="center">Next.js ❤️ MongoDB</h1>
+A modern, full-featured e-commerce website built with Next.js, featuring a design and functionality similar to Amazon.
 
-<div align="center">
-  
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fhoangvvo%2Fnextjs-mongodb-app&env=MONGODB_URI,CLOUDINARY_URL,NODEMAILER_CONFIG,WEB_URI&envDescription=Environment%20Variables&envLink=https%3A%2F%2Fgithub.com%2Fhoangvvo%2Fnextjs-mongodb-app%23environmental-variables&demo-title=nextjs-mongodb-app%20demo&demo-description=A%20demo%20deployed%20on%20Vercel&demo-url=https%3A%2F%2Fnextjs-mongodb.vercel.app%2F)
+## 🚀 Features
 
-An [**Next.js**](https://github.com/zeit/next.js/) and [**MongoDB**](https://www.mongodb.com/) web application, designed with simplicity for learning and real-world applicability in mind.
+### Core E-commerce Features
+- **Product Catalog**: Browse products with categories, search, and filters
+- **Product Details**: Detailed product pages with image galleries, reviews, and specifications
+- **Shopping Cart**: Add/remove items, quantity management, and cart persistence
+- **Checkout Process**: Multi-step checkout with shipping and payment forms
+- **Responsive Design**: Mobile-first design that works on all devices
 
-:rocket: [Check out the demo](https://nextjs-mongodb.vercel.app/) :rocket:
+### User Experience
+- **Modern UI**: Clean, professional design with smooth animations
+- **Search & Filter**: Advanced product filtering by category, price, and ratings
+- **Product Reviews**: Star ratings and customer reviews
+- **Wishlist**: Save products for later
+- **Prime Badges**: Special product badges for premium items
+- **Price Comparison**: Original vs. sale prices with discount percentages
 
-</div>
+### Technical Features
+- **Next.js 12**: React framework with server-side rendering
+- **MongoDB**: Database for product and user data
+- **Authentication**: User registration and login system
+- **Image Optimization**: Optimized product images with lazy loading
+- **SEO Optimized**: Meta tags and structured data for search engines
 
-<h2 align="center">Features</h2>
+## 📁 Project Structure
 
-<div align="center">
+```
+├── pages/
+│   ├── index.jsx              # Homepage with featured products
+│   ├── products.jsx           # Product listing with filters
+│   ├── product/[id].jsx       # Individual product details
+│   ├── cart.jsx              # Shopping cart management
+│   ├── checkout.jsx          # Checkout process
+│   └── api/                  # API routes
+├── components/
+│   ├── Footer/               # Footer component
+│   └── ...                   # Other reusable components
+├── page-components/
+│   └── Index/               # Homepage components
+└── public/                  # Static assets
+```
 
-🐇 Fast and light without [bulky](https://bundlephobia.com/result?p=express@4.17.1), [slow](https://github.com/fastify/benchmarks#benchmarks) Express.js.
+## 🛠️ Technologies Used
 
-✨ Full [API Routes](https://nextjs.org/blog/next-9#api-routes) implementation and 👻 Serverless ready
+- **Frontend**: Next.js, React, Tailwind CSS
+- **Backend**: Node.js, Express
+- **Database**: MongoDB
+- **Authentication**: Passport.js
+- **UI Components**: Heroicons, Framer Motion
+- **Carousel**: React Slick
+- **Image Gallery**: React Image Gallery
 
-🤠 Good ol' Middleware pattern, compatible with Express ecosystem, powered by [next-connect](https://github.com/hoangvvo/next-connect)
+## 🚀 Getting Started
 
-💋 [KISS](https://en.wikipedia.org/wiki/KISS_principle): No fancy stuff like GraphQL, SASS, Redux, etc.
-✍️ Come with explanatory blog posts
+### Prerequisites
+- Node.js 16+ 
+- MongoDB
+- npm or yarn
 
-📙 Can be adapted to any databases besides MongoDB (Just update [api-lib/db](api-lib/db))
+### Installation
 
-</div>
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd shopmax-ecommerce
+   ```
 
-<h3 align="center">:lock: Authentication and Account</h3>
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-<div align="center">
+3. **Set up environment variables**
+   Create a `.env.local` file:
+   ```env
+   MONGODB_URI=your_mongodb_connection_string
+   NEXTAUTH_SECRET=your_secret_key
+   ```
 
-- [x] Session-based authentication ([Passport.js](https://github.com/jaredhanson/passport))
-- [x] Sign up/Log in/Sign out API
-- [x] Authentication via email/password
-- [ ] Authentication via OAuth (Google, Facebook, etc.)
-- [x] Email verification
-- [x] Password change
-- [x] Password reset via email
+4. **Run the development server**
+   ```bash
+   npm run dev
+   ```
 
-</div>
+5. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
-<h3 align="center">:woman::man: Profile</h3>
+## 📱 Pages Overview
 
-<div align="center">
+### Homepage (`/`)
+- Hero banner with product carousel
+- Featured products grid
+- Category navigation
+- Search functionality
+- Shopping cart preview
 
-- [x] Profile picture, username, name, bio, email
-- [x] Update user profile
+### Products (`/products`)
+- Product grid with filtering
+- Search by name or brand
+- Category filtering
+- Price range slider
+- Sort by price, rating, reviews
+- Responsive product cards
 
-</div>
+### Product Details (`/product/[id]`)
+- Product image gallery
+- Detailed product information
+- Customer reviews and ratings
+- Color/size selection
+- Quantity selector
+- Add to cart functionality
+- Related products
 
-<h3 align="center">:eyes: Social</h3>
+### Shopping Cart (`/cart`)
+- Cart item management
+- Quantity adjustments
+- Remove items
+- Price calculations
+- Free shipping threshold
+- Proceed to checkout
 
-<div align="center">
+### Checkout (`/checkout`)
+- Multi-step checkout process
+- Shipping information form
+- Payment method selection
+- Order review
+- Order confirmation
 
-- [x] View others' profiles
-- [x] Posts and comments
+## 🎨 Design Features
 
-</div>
+- **Amazon-inspired Design**: Familiar layout and color scheme
+- **Responsive Grid**: Adapts to different screen sizes
+- **Smooth Animations**: Framer Motion for enhanced UX
+- **Professional Typography**: Clean, readable fonts
+- **Consistent Spacing**: Well-organized layout with proper spacing
+- **Interactive Elements**: Hover effects and transitions
 
-<div align="center">
-  
-<sup>Have any features that interest you, [make an issue](https://github.com/hoangvvo/nextjs-mongodb-app/issues). Would like to work on a feature, [make a PR](https://github.com/hoangvvo/nextjs-mongodb-app/pulls).<sup>
-  
-</div>
+## 🔧 Customization
 
-<h2 align="center">Guide</h2>
+### Adding New Products
+1. Add product data to the products array
+2. Include required fields: id, name, price, image, category
+3. Optional fields: originalPrice, rating, reviews, isPrime, brand
 
-This project accompanies the following posts:
+### Styling
+- Uses Tailwind CSS for styling
+- Custom colors defined in `tailwind.config.js`
+- Component-specific styles in individual files
 
-- [User authentication (using Passport.js)](https://hoangvvo.com/blog/next-js-and-mongodb-app-1)
-- [User profile and Profile Picture](https://hoangvvo.com/blog/next-js-and-mongodb-app-2)
-- [Email Verification, Password Reset/Changee](https://hoangvvo.com/blog/next-js-and-mongodb-app-3)
-- [Posts and comments](https://hoangvvo.com/blog/next-js-and-mongodb-app-4)
+### Database Integration
+- MongoDB schemas for products, users, orders
+- API routes for CRUD operations
+- Authentication middleware
 
-Also check them out on [dev.to](https://dev.to/hoangvvo).
+## 📈 Performance Optimizations
 
-Although the project is written to be secure, its simplicity requires careful considerations for usage in sensitive productions. [File an issue](https://github.com/hoangvvo/nextjs-mongodb-app/issues/new/choose) if you spot any security problems.
+- **Image Optimization**: Next.js Image component
+- **Code Splitting**: Automatic route-based code splitting
+- **Lazy Loading**: Images and components loaded on demand
+- **Caching**: Static generation for product pages
+- **CDN Ready**: Optimized for content delivery networks
 
-<h3 align="center">Dependencies</h3>
+## 🔒 Security Features
 
-This project uses the following dependencies:
+- **Input Validation**: Form validation and sanitization
+- **Authentication**: Secure user authentication
+- **Payment Security**: Secure payment processing
+- **HTTPS Ready**: Configured for secure connections
 
-- `next.js` - v9.3 or above required for **API Routes** and new [**new data fetching method**](https://nextjs.org/docs/basic-features/data-fetching#getserversideprops-server-side-rendering).
-- `react` - v16.8 or above required for **react hooks**.
-- `react-dom` - v16.8 or above.
-- `swr` - required for state management, may be replaced with `react-query`
-- `mongodb` - may be replaced by `mongoose`.
-- `passport`, `passport-local` - required for authentication.
-- `next-connect` - recommended if you want to use Express/Connect middleware and easier method routing.
-- `next-session`, `connect-mongo` - required for session, may be replaced with other session libraries such as `cookie-session`, `next-iron-session`, or `express-session` (`express-session` is observed not to work properly on Next.js 11+).
-- `bcryptjs` - optional, may be replaced with any password-hashing library. `argon2` recommended.
-- `validator` - optional but recommended, to validate email.
-- `ajv` - optional but recommended, to validate request body.
-- `multer` - may be replaced with any middleware that handles `multipart/form-data`
-- `cloudinary` - optional, **only if** you are using [Cloudinary](https://cloudinary.com) for image upload.
-- several other optional dependencies for cosmetic purposes.
-- `nodemailer` - optional, **only if** you use it for email. It is recommended to use 3rd party services like [Mailgun](https://www.mailgun.com/), [AWS SES](https://aws.amazon.com/ses/), etc. instead.
+## 🚀 Deployment
 
-<h3 align="center">Environmental variables</h3>
+### Vercel (Recommended)
+1. Connect your GitHub repository to Vercel
+2. Set environment variables
+3. Deploy automatically on push
 
-Environmental variables in this project include:
+### Other Platforms
+- **Netlify**: Static site deployment
+- **AWS**: Full-stack deployment
+- **Docker**: Containerized deployment
 
-- `MONGODB_URI` The MongoDB Connection String (with credentials and database name)
-- `WEB_URI` The _URL_ of your web app.
-- `CLOUDINARY_URL` (optional, Cloudinary **only**) Cloudinary environment variable for configuration. See [this](https://cloudinary.com/documentation/node_integration#configuration).
-- `NODEMAILER_CONFIG` (optional, if using nodemailer **only**) JSON stringified nodemailer config. eg. `{"service":"Gmail","auth":{"user":"hoangvvo.02@gmail.com","pass":"aHR0cHM6Ly95b3V0dS5iZS9kUXc0dzlXZ1hjUQ=="}}`
+## 🤝 Contributing
 
-<h3 align="center">Development</h3>
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
 
-Start the development server by running `yarn dev` or `npm run dev`. Getting started by create a `.env.local` file with the above variables. See [Environment Variables](https://nextjs.org/docs/basic-features/environment-variables).
+## 📄 License
 
-<h2 align="center">Deployment</h2>
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-This project can be deployed [anywhere Next.js can be deployed](https://nextjs.org/docs/deployment). Make sure to set the environment variables using the options provided by your cloud/hosting providers.
+## 🙏 Acknowledgments
 
-After building using `npm run build`, simply start the server using `npm run start`.
+- Design inspiration from Amazon
+- Icons from Heroicons
+- Images from Unsplash
+- Community contributors and feedback
 
-You can also deploy this with serverless providers given the correct setup.
+---
 
-<h2 align="center">Contributing</h2>
-
-<div align="center">
-  
-Please see my [contributing.md](CONTRIBUTING.md).
-
-</div>
-
-<h2 align="center">
-  License
-</h2>
-
-<div align="center">
-  
-  [MIT](LICENSE)
-  
-</div>
+**ShopMax** - Your one-stop destination for all your shopping needs! 🛒✨
